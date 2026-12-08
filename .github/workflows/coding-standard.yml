@@ -9,7 +9,7 @@ jobs:
     steps:
     # Step 1: Checkout the code
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
 
     # Step 2: Run CodeSniffer in Docker
     - name: Generate CodeSniffer Report
@@ -18,7 +18,7 @@ jobs:
         docker run --rm \
           --user $(id -u):$(id -g) \
           -v ${{ github.workspace }}:/var/www/html/src/app/code/Auctane \
-          markoshust/magento-php:8.3-fpm-2 \
+          markoshust/magento-php:8.5-fpm-2 \
           bash -c "
             mkdir -p /tmp/phpcs-setup &&
             cd /tmp/phpcs-setup &&
